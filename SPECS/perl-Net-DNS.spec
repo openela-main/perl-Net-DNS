@@ -1,6 +1,6 @@
 Name:          perl-Net-DNS
 Version:       1.29
-Release:       6%{?dist}
+Release:       6%{?dist}.1
 Summary:       DNS resolver modules for Perl
 # Other files:          MIT
 # demo/mresolv:         GPL+ or Artistic
@@ -10,6 +10,9 @@ Summary:       DNS resolver modules for Perl
 License:       (GPL+ or Artistic) and MIT
 URL:           https://metacpan.org/release/Net-DNS
 Source0:       https://cpan.metacpan.org/authors/id/N/NL/NLNETLABS/Net-DNS-%{version}.tar.gz
+# CVE-2026-81928: Unbounded recursion when re-encoding message with misplaced TSIG
+# https://salsa.debian.org/perl-team/modules/packages/libnet-dns-perl/-/commit/d70c81b
+Patch0:        perl-Net-DNS-1.29-CVE-2026-81928.patch
 BuildArch:     noarch
 # Build
 BuildRequires: coreutils
@@ -122,6 +125,7 @@ Instances of the "Net::DNS::Nameserver" class represent DNS server objects.
 
 %prep
 %setup -q -n Net-DNS-%{version} 
+%patch0 -p1
 chmod -x demo/*
 perl -MConfig -i -pe 's{^#!/usr/local/bin/perl}{$Config{startperl}}' demo/*
 
@@ -155,6 +159,11 @@ make test
 %{_mandir}/man3/Net::DNS::Nameserver*
 
 %changelog
+* Tue Sep 08 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.29-6.1
+- Fix CVE-2026-81928: Unbounded recursion when re-encoding message with
+  misplaced TSIG
+- Resolves: RHEL-256275
+
 * Wed Oct 19 2022 Jitka Plesnikova <jplesnik@redhat.com> - 1.29-6
 - Resolves: rhbz#2126689
 
