@@ -1,6 +1,6 @@
 Name:          perl-Net-DNS
 Version:       1.15
-Release:       2%{?dist}
+Release:       3%{?dist}
 Summary:       DNS resolver modules for Perl
 # lib/Net/DNS/RR/RT.pm: GPL+ or Artistic
 License:       (GPL+ or Artistic) and MIT
@@ -10,6 +10,9 @@ Source0:       http://search.cpan.org/CPAN/authors/id/N/NL/NLNETLABS/Net-DNS-%{v
 # Fix unbounded recursion when re-encoding message with misplaced TSIG
 # https://salsa.debian.org/perl-team/modules/packages/libnet-dns-perl/-/commit/d70c81b08453c3d98b85bb58df8a4b4f5e6385a7
 Patch0:        perl-Net-DNS-1.15-CVE-2026-81928.patch
+# Use hash-based PRNG for DNS query ID generation (CVE-2026-101340)
+# https://fastapi.metacpan.org/v1/diff/file/mc98Zv_wy2Auirg0wrQIymYyhxg/xdm_srrgR61LwdooNXWoGD57jHA?content-type=text/plain
+Patch1:        perl-Net-DNS-1.15-CVE-2026-101340.patch
 BuildArch:     noarch
 # Build
 BuildRequires: coreutils
@@ -104,6 +107,7 @@ Instances of the "Net::DNS::Nameserver" class represent DNS server objects.
 %prep
 %setup -q -n Net-DNS-%{version} 
 %patch0 -p1
+%patch1 -p1
 chmod -x demo/*
 sed -i -e '1 s,^#!/usr/local/bin/perl,#!%{__perl},' demo/*
 for i in Changes; do
@@ -142,6 +146,9 @@ make test
 %{_mandir}/man3/Net::DNS::Nameserver*
 
 %changelog
+* Sat Nov 21 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.15-3
+- CVE-2026-101340 perl-Net-DNS: Query ID predictable from a short sequence of observations
+
 * Tue Sep 08 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.15-2
 - Fix unbounded recursion in TSIG record processing (CVE-2026-81928)
 - Resolves: RHEL-256266
