@@ -1,6 +1,6 @@
 Name:          perl-Net-DNS
 Version:       1.29
-Release:       6%{?dist}.1
+Release:       6%{?dist}.2
 Summary:       DNS resolver modules for Perl
 # Other files:          MIT
 # demo/mresolv:         GPL+ or Artistic
@@ -10,9 +10,10 @@ Summary:       DNS resolver modules for Perl
 License:       (GPL+ or Artistic) and MIT
 URL:           https://metacpan.org/release/Net-DNS
 Source0:       https://cpan.metacpan.org/authors/id/N/NL/NLNETLABS/Net-DNS-%{version}.tar.gz
-# CVE-2026-81928: Unbounded recursion when re-encoding message with misplaced TSIG
-# https://salsa.debian.org/perl-team/modules/packages/libnet-dns-perl/-/commit/d70c81b
+# https://salsa.debian.org/perl-team/modules/packages/libnet-dns-perl/-/commit/d70c81b08453c3d98b85bb58df8a4b4f5e6385a7
 Patch0:        perl-Net-DNS-1.29-CVE-2026-81928.patch
+# https://fastapi.metacpan.org/v1/diff/file/mc98Zv_wy2Auirg0wrQIymYyhxg/xdm_srrgR61LwdooNXWoGD57jHA?content-type=text/plain
+Patch1:        perl-Net-DNS-1.29-CVE-2026-101340.patch
 BuildArch:     noarch
 # Build
 BuildRequires: coreutils
@@ -126,6 +127,7 @@ Instances of the "Net::DNS::Nameserver" class represent DNS server objects.
 %prep
 %setup -q -n Net-DNS-%{version} 
 %patch0 -p1
+%patch1 -p1
 chmod -x demo/*
 perl -MConfig -i -pe 's{^#!/usr/local/bin/perl}{$Config{startperl}}' demo/*
 
@@ -159,10 +161,14 @@ make test
 %{_mandir}/man3/Net::DNS::Nameserver*
 
 %changelog
-* Tue Sep 08 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.29-6.1
-- Fix CVE-2026-81928: Unbounded recursion when re-encoding message with
-  misplaced TSIG
-- Resolves: RHEL-256275
+* Sat Nov 21 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.29-6.2
+- CVE-2026-101340 perl-Net-DNS: Query ID predictable from a short sequence of observations
+- Resolves: RHEL-313058
+
+* Wed Sep 16 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.29-6.1
+- Fix CVE-2026-81928: unbounded recursion when re-encoding message
+  with misplaced TSIG record
+- Resolves: RHEL-256272
 
 * Wed Oct 19 2022 Jitka Plesnikova <jplesnik@redhat.com> - 1.29-6
 - Resolves: rhbz#2126689
