@@ -1,6 +1,6 @@
 Name:          perl-Net-DNS
 Version:       1.15
-Release:       3%{?dist}
+Release:       4%{?dist}
 Summary:       DNS resolver modules for Perl
 # lib/Net/DNS/RR/RT.pm: GPL+ or Artistic
 License:       (GPL+ or Artistic) and MIT
@@ -146,6 +146,10 @@ make test
 %{_mandir}/man3/Net::DNS::Nameserver*
 
 %changelog
+* Wed Dec 09 2026 Michal Josef Špaček <mspacek@redhat.com> - 1.15-4
+- Fix crash of Net::DNS in threads
+  Resolves: RHEL-326097
+
 * Sat Nov 21 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.15-3
 - CVE-2026-101340 perl-Net-DNS: Query ID predictable from a short sequence of observations
 
