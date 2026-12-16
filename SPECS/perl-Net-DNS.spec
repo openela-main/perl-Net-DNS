@@ -1,6 +1,6 @@
 Name:          perl-Net-DNS
 Version:       1.29
-Release:       6%{?dist}.2
+Release:       6%{?dist}.3
 Summary:       DNS resolver modules for Perl
 # Other files:          MIT
 # demo/mresolv:         GPL+ or Artistic
@@ -126,8 +126,8 @@ Instances of the "Net::DNS::Nameserver" class represent DNS server objects.
 
 %prep
 %setup -q -n Net-DNS-%{version} 
-%patch0 -p1
-%patch1 -p1
+%patch -P0 -p1
+%patch -P1 -p1
 chmod -x demo/*
 perl -MConfig -i -pe 's{^#!/usr/local/bin/perl}{$Config{startperl}}' demo/*
 
@@ -161,6 +161,10 @@ make test
 %{_mandir}/man3/Net::DNS::Nameserver*
 
 %changelog
+* Wed Dec 09 2026 Michal Josef Špaček <mspacek@redhat.com> - 1.29-6.3
+- Fix crash of Net::DNS in threads
+  Resolves: RHEL-327579
+
 * Sat Nov 21 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1.29-6.2
 - CVE-2026-101340 perl-Net-DNS: Query ID predictable from a short sequence of observations
 - Resolves: RHEL-313058
